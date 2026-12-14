@@ -9,6 +9,10 @@ Per-frame explicit 4D voxel grids and a shallow MLP shared across a Group of Fra
 The grids are rearranged into 2D frames (Angular-Spatial-Feature ordering) and compressed with standard video codecs,
 enabling adaptive bitrate streaming at about 29 fps in a web-based viewer.
 
+## TODO
+- [ ] CVF open-access link
+- [ ] Demo video
+
 ## Citation
 ```bibtex
 @inproceedings{yang2026rtnelf,

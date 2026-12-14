@@ -27,6 +27,10 @@
     .poster-img { border: 1px solid #ddd; border-radius: 8px; width: 100%; }
     pre { font-size: .85rem; border-radius: 8px; }
     .footer { padding: 2.5rem 1.5rem; }
+    .todo-list { display: inline-block; }
+    .todo-list ul { list-style: none; margin-left: 0; }
+    .todo-list li { font-size: 1.05rem; margin: .3rem 0; }
+    .todo-list .box-mark { color: #888; margin-right: .4rem; }
     .teaser .hero-body { padding-top: 0; padding-bottom: 2rem; }
     .publication-header .hero-body { padding-bottom: 1.5rem; }
   </style>
@@ -167,6 +171,22 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Poster</h2>
         <a href="poster.pdf"><img class="poster-img" src="assets/poster.jpg" alt="RT-NeLF ACCV 2026 poster"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="todo">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">TODO</h2>
+        <div class="content has-text-left todo-list">
+          <ul>
+            <li><span class="box-mark">&#9744;</span> CVF open-access link</li>
+            <li><span class="box-mark">&#9744;</span> Demo video</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
