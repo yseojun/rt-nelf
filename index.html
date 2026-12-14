@@ -1,141 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations</title>
-<meta name="description" content="RT-NeLF (ACCV 2026): an end-to-end framework for real-time streaming of long-duration light field video using a hybrid neural light field and standard video codecs.">
-<style>
-  :root { --text:#1f2328; --muted:#59636e; --line:#d8dee4; --bg-soft:#f6f8fa; --accent:#1f6feb; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--text); line-height:1.6; }
-  main { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
-  header { text-align:center; padding: 56px 20px 24px; }
-  h1 { font-size: 2.1rem; line-height:1.25; margin: 0 0 4px; }
-  .subtitle { font-size: 1.25rem; color: var(--muted); margin: 0 0 20px; font-weight: 500; }
-  .authors { font-size: 1.1rem; margin: 0; }
-  .authors a { color: var(--accent); text-decoration:none; }
-  .affil { color: var(--muted); margin: 4px 0 2px; }
-  .venue { font-weight: 600; margin: 8px 0 0; }
-  .buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin: 22px 0 0; }
-  .btn { display:inline-block; padding: 8px 18px; border-radius: 999px; background:#24292f; color:#fff; text-decoration:none; font-weight:600; font-size:.95rem; }
-  .btn.disabled { background:#8c959f; cursor: default; }
-  section { margin-top: 48px; }
-  h2 { font-size: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  h3 { font-size: 1.1rem; margin-top: 28px; }
-  figure { margin: 20px 0; text-align:center; }
-  figure img, figure video { max-width:100%; height:auto; border-radius: 6px; }
-  figcaption { color: var(--muted); font-size: .92rem; margin-top: 8px; text-align:left; }
-  .placeholder { border: 2px dashed var(--line); border-radius: 8px; background: var(--bg-soft); color: var(--muted); padding: 56px 20px; text-align:center; }
-  .video-wrap { position:relative; padding-top:56.25%; }
-  .video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:6px; }
-  table { border-collapse: collapse; margin: 12px auto; font-size: .92rem; }
-  th, td { border-bottom: 1px solid var(--line); padding: 6px 12px; text-align: center; }
-  thead th { border-bottom: 2px solid var(--text); }
-  .highlights { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
-  .card { background: var(--bg-soft); border-radius: 8px; padding: 14px 16px; }
-  .card b { display:block; font-size: 1.4rem; }
-  .card span { color: var(--muted); font-size: .9rem; }
-  pre { background: var(--bg-soft); padding: 14px; border-radius: 6px; overflow-x:auto; font-size: .85rem; }
-  footer { text-align:center; color: var(--muted); font-size: .85rem; margin-top: 64px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations</title>
+  <meta name="description" content="RT-NeLF (ACCV 2026): an end-to-end framework for real-time streaming of long-duration light field video using a hybrid neural light field and standard video codecs.">
+  <meta name="keywords" content="RT-NeLF, Neural Light Field, Light Field Video, Streaming, ACCV 2026">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; }
+    .publication-title, .publication-authors, .teaser { font-family: 'Google Sans', sans-serif; }
+    .publication-title { line-height: 1.25 !important; }
+    .publication-venue { color: #555; font-weight: bold; }
+    .author-block { display: inline-block; margin: 0 .4rem; }
+    .link-block a { margin: 5px 3px; }
+    .button .icon svg { display: block; }
+    .figure-img { width: 100%; border-radius: 8px; }
+    .fig-caption { color: #555; font-size: .95rem; margin-top: .75rem; text-align: left; }
+    .stat-box { background: #f5f5f5; border-radius: 10px; padding: 1.1rem; text-align: center; height: 100%; }
+    .stat-box .stat { font-family: 'Google Sans', sans-serif; font-size: 1.6rem; white-space: nowrap; font-weight: 700; color: #363636; }
+    .stat-box .label { color: #555; font-size: .92rem; }
+    .table-wrap { overflow-x: auto; display: flex; justify-content: center; margin: 1rem 0 1.5rem; }
+    .table td, .table th { text-align: center !important; vertical-align: middle; }
+    .table .best { font-weight: 700; }
+    .poster-img { border: 1px solid #ddd; border-radius: 8px; width: 100%; }
+    pre { font-size: .85rem; border-radius: 8px; }
+    .footer { padding: 2.5rem 1.5rem; }
+    .teaser .hero-body { padding-top: 0; padding-bottom: 2rem; }
+    .publication-header .hero-body { padding-bottom: 1.5rem; }
+  </style>
 </head>
 <body>
-<header>
-  <h1>RT-NeLF</h1>
-  <p class="subtitle">A Framework for Real-Time Light Field Video Streaming<br>using Codec-Friendly Neural Representations</p>
-  <p class="authors">
-    <!-- TODO: add personal homepage links if wanted -->
-    Seojun Yang &nbsp;&nbsp; Hyunmin Jung
-  </p>
-  <p class="affil">Seoul National University of Science and Technology, Seoul, Republic of Korea</p>
-  <p class="venue">ACCV 2026 &middot; Poster</p>
-  <div class="buttons">
-    <!-- TODO: replace href="#" with real links once available, and drop class "disabled" -->
-    <!-- Paper: put the final camera-ready PDF next to index.html as paper.pdf.
-         Switch this link to the CVF open-access page once the proceedings are online. -->
-    <a class="btn" href="paper.pdf">Paper</a>
-    <a class="btn" href="poster.pdf">Poster</a>
-  </div>
-</header>
 
-<main>
+<section class="hero publication-header">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">RT-NeLF</h1>
+          <h2 class="subtitle is-3 publication-title">A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations</h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Seojun Yang</span>
+            <span class="author-block">Hyunmin Jung</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Seoul National University of Science and Technology</span>
+          </div>
+          <div class="is-size-5 publication-venue" style="margin-top:.5rem;">ACCV 2026</div>
 
-  <section id="abstract">
-    <h2>Abstract</h2>
-    <p>Despite high expectations for 3D immersive media, its practical application is delayed by bandwidth limitations and massive data burdens. Light Field (LF) enables free-viewpoint rendering through ray recombination, yet its enormous data size hinders real-time streaming. Recently, Neural Light Field (NeLF) has emerged to effectively compress 4D LF data. Based on this, we propose RT-NeLF, an end-to-end framework for the real-time streaming of long-duration Light Field Video (LFV). RT-NeLF eliminates the receiver-side volume rendering bottleneck by adopting a lightweight hybrid representation combining explicit 4D voxel grids and a shallow multi-layer perceptron (MLP). To guarantee real-time performance and remove temporal redundancy, explicit grids are allocated per frame for dynamic spatial details, while the shallow MLP is shared across a Group of Frames (GOF) for RGB prediction. To maximize compression efficiency, the 4D grids are rearranged into 2D frames using an Angular-Spatial-Feature ordering, directly leveraging standard video codecs for the streaming pipeline. At the receiver, these decoded components instantly render the requested free-viewpoints. Evaluated via a web-based viewer, RT-NeLF demonstrates robust operation under lossy compression, achieving adaptive bitrate streaming at a stable speed of approximately 29 fps.</p>
-    <div class="highlights">
-      <div class="card"><b>~29 fps</b><span>stable receiver-side rendering across all tested QPs</span></div>
-      <div class="card"><b>16 ms</b><span>per-frame inference (TeTriRF 146 ms, ReRF 233 ms)</span></div>
-      <div class="card"><b>4.9 – 41.9 Mbps</b><span>adaptive bitrate via the video codec's QP</span></div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Switch this link to the CVF open-access page once the proceedings are online. -->
+              <span class="link-block">
+                <a href="paper.pdf" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 384 512" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm160-14.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="poster.pdf" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 512 512" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M464 448H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h416c26.5 0 48 21.5 48 48v288c0 26.5-21.5 48-48 48zM112 120c-30.9 0-56 25.1-56 56s25.1 56 56 56 56-25.1 56-56-25.1-56-56-56zM64 384h384V272l-87.5-87.5c-4.7-4.7-12.3-4.7-17 0L208 320l-55.5-55.5c-4.7-4.7-12.3-4.7-17 0L64 336v48z"/></svg></span>
+                  <span>Poster</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="method">
-    <h2>Method</h2>
-    <figure>
-      <img src="assets/fig1_pipeline.jpg" alt="RT-NeLF end-to-end pipeline: LFV encoder, bitstream, and real-time decoder">
-      <figcaption>Overview of RT-NeLF. Each Group of Frames (GOF) is represented by per-frame explicit 4D voxel grids and one shared shallow MLP. The grids are rearranged into 2D frames and encoded with a standard video codec at several QPs, while the MLP is serialized once per GOF. The receiver decodes, restores the 4D grids, and renders the requested free viewpoint without volume rendering.</figcaption>
-    </figure>
-    <h3>Codec-friendly 4D-to-2D rearrangement</h3>
-    <figure>
-      <img src="assets/fig2_rearrangement.jpg" alt="4D-to-2D voxel grid rearrangement with Angular-Spatial-Feature ordering" style="max-width:560px">
-      <figcaption>The 5D feature tensor is blockified into spatial (U, V), angular (S, T), and feature (F) groups. With the Angular-Spatial-Feature ordering, F is the outermost dimension and (S, T) are innermost, which keeps pixel variations smooth for efficient video coding.</figcaption>
-    </figure>
-  </section>
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img class="figure-img" src="assets/fig1_pipeline.jpg" alt="Overview of the RT-NeLF pipeline">
+      <h2 class="subtitle has-text-centered" style="margin-top:1rem;">
+        <b>RT-NeLF</b> streams long-duration light field video in real time by packing a hybrid neural light field into standard video codecs.
+      </h2>
+    </div>
+  </div>
+</section>
 
-  <section id="results">
-    <h2>Results</h2>
-    <h3>End-to-end real-time streaming</h3>
-    <p>Web-based player on the Sintel 4D Light Field Video dataset (48&times;24 spatial feature grid, 1024&times;436 rendering, single NVIDIA RTX A4000).</p>
-    <table>
-      <thead><tr><th>QP</th><th>Bitrate (Mbps)</th><th>FPS</th><th>PSNR (dB)</th></tr></thead>
-      <tbody>
-        <tr><td>2</td><td>41.91</td><td>29.38</td><td>28.63</td></tr>
-        <tr><td>10</td><td>28.98</td><td>29.19</td><td>28.35</td></tr>
-        <tr><td>20</td><td>13.92</td><td>29.58</td><td>26.71</td></tr>
-        <tr><td>30</td><td>6.32</td><td>29.38</td><td>23.18</td></tr>
-        <tr><td>40</td><td>4.91</td><td>29.75</td><td>19.51</td></tr>
-      </tbody>
-    </table>
-    <figure>
-      <img src="assets/fig3_player.jpg" alt="Web-based RT-NeLF player showing free-viewpoint navigation">
-      <figcaption>The web-based RT-NeLF player supports free-viewpoint navigation (a, b) while continuously rendering dynamic temporal progression (c) in real time.</figcaption>
-    </figure>
-    <h3>Rate-distortion and receiver-side speed</h3>
-    <figure>
-      <img src="assets/fig5_rd.jpg" alt="Rate-distortion curves comparing RT-NeLF with TeTriRF, ReRF and 4DGS">
-      <figcaption>PSNR, SSIM, and LPIPS against compressed model size, averaged over 7 Sintel sequences, compared with TeTriRF, ReRF, and 4DGS.</figcaption>
-    </figure>
-    <table>
-      <thead><tr><th>Method</th><th>4DGS</th><th>ReRF</th><th>TeTriRF</th><th>Ours</th></tr></thead>
-      <tbody><tr><td>Inference time (ms/frame)</td><td>11</td><td>233</td><td>146</td><td><b>16</b></td></tr></tbody>
-    </table>
-  </section>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Despite high expectations for 3D immersive media, its practical application is delayed by bandwidth limitations and massive data burdens. Light Field (LF) enables free-viewpoint rendering through ray recombination, yet its enormous data size hinders real-time streaming. Recently, Neural Light Field (NeLF) has emerged to effectively compress 4D LF data. Based on this, we propose RT-NeLF, an end-to-end framework for the real-time streaming of long-duration Light Field Video (LFV). RT-NeLF eliminates the receiver-side volume rendering bottleneck by adopting a lightweight hybrid representation combining explicit 4D voxel grids and a shallow multi-layer perceptron (MLP). To guarantee real-time performance and remove temporal redundancy, explicit grids are allocated per frame for dynamic spatial details, while the shallow MLP is shared across a Group of Frames (GOF) for RGB prediction. To maximize compression efficiency, the 4D grids are rearranged into 2D frames using an Angular-Spatial-Feature ordering, directly leveraging standard video codecs for the streaming pipeline. At the receiver, these decoded components instantly render the requested free-viewpoints. Evaluated via a web-based viewer, RT-NeLF demonstrates robust operation under lossy compression, achieving adaptive bitrate streaming at a stable speed of approximately 29 fps.</p>
+        </div>
+      </div>
+    </div>
 
-  <section id="poster">
-    <h2>Poster</h2>
-    <figure>
-      <a href="poster.pdf"><img src="assets/poster.jpg" alt="RT-NeLF ACCV 2026 poster"></a>
-      <figcaption>ACCV 2026 poster. Click the image to open the PDF.</figcaption>
-    </figure>
-  </section>
+    <div class="columns is-centered" style="margin-top:1rem;">
+      <div class="column is-four-fifths">
+        <div class="columns">
+          <div class="column"><div class="stat-box"><div class="stat">~29 fps</div><div class="label">stable rendering at every tested QP</div></div></div>
+          <div class="column"><div class="stat-box"><div class="stat">16 ms</div><div class="label">per-frame inference<br>(TeTriRF 146 ms, ReRF 233 ms)</div></div></div>
+          <div class="column"><div class="stat-box"><div class="stat">4.9 &ndash; 41.9 Mbps</div><div class="label">adaptive bitrate via codec QP</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section id="bibtex">
-    <h2>BibTeX</h2>
-    <!-- TODO: update with official proceedings info (publisher, pages) once published -->
-<pre>@inproceedings{yang2026rtnelf,
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified">
+          <p>Each Group of Frames (GOF) is represented by per-frame explicit 4D voxel grids and one shared shallow MLP. The grids are rearranged into 2D frames and encoded with a standard video codec at several QPs, while the MLP is serialized once per GOF. The receiver decodes, restores the 4D grids, and renders the requested free viewpoint without volume rendering.</p>
+        </div>
+        <h3 class="title is-4">Codec-friendly 4D-to-2D rearrangement</h3>
+        <img src="assets/fig2_rearrangement.jpg" alt="4D-to-2D voxel grid rearrangement with Angular-Spatial-Feature ordering" style="max-width:560px; width:100%;">
+        <p class="fig-caption">The 5D feature tensor is blockified into spatial (U, V), angular (S, T), and feature (F) groups. With the Angular-Spatial-Feature ordering, F is the outermost dimension and (S, T) are innermost, which keeps pixel variations smooth for efficient video coding.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Results</h2>
+
+        <h3 class="title is-4">End-to-end real-time streaming</h3>
+        <div class="content has-text-justified">
+          <p>Web-based player on the Sintel 4D Light Field Video dataset (48&times;24 spatial feature grid, 1024&times;436 rendering, single NVIDIA RTX A4000).</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table is-narrow is-hoverable">
+            <thead><tr><th>QP</th><th>Bitrate (Mbps)</th><th>FPS</th><th>PSNR (dB)</th></tr></thead>
+            <tbody>
+              <tr><td>2</td><td>41.91</td><td>29.38</td><td>28.63</td></tr>
+              <tr><td>10</td><td>28.98</td><td>29.19</td><td>28.35</td></tr>
+              <tr><td>20</td><td>13.92</td><td>29.58</td><td>26.71</td></tr>
+              <tr><td>30</td><td>6.32</td><td>29.38</td><td>23.18</td></tr>
+              <tr><td>40</td><td>4.91</td><td>29.75</td><td>19.51</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <img class="figure-img" src="assets/fig3_player.jpg" alt="Web-based RT-NeLF player showing free-viewpoint navigation">
+        <p class="fig-caption">The web-based RT-NeLF player supports free-viewpoint navigation (a, b) while continuously rendering dynamic temporal progression (c) in real time.</p>
+
+        <h3 class="title is-4" style="margin-top:2.5rem;">Rate-distortion and receiver-side speed</h3>
+        <img class="figure-img" src="assets/fig5_rd.jpg" alt="Rate-distortion curves comparing RT-NeLF with TeTriRF, ReRF and 4DGS">
+        <p class="fig-caption">PSNR, SSIM, and LPIPS against compressed model size, averaged over 7 Sintel sequences, compared with TeTriRF, ReRF, and 4DGS.</p>
+        <div class="table-wrap">
+          <table class="table is-narrow">
+            <thead><tr><th>Method</th><th>4DGS</th><th>ReRF</th><th>TeTriRF</th><th>Ours</th></tr></thead>
+            <tbody><tr><td>Inference time (ms/frame)</td><td>11</td><td>233</td><td>146</td><td class="best">16</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Poster</h2>
+        <a href="poster.pdf"><img class="poster-img" src="assets/poster.jpg" alt="RT-NeLF ACCV 2026 poster"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{yang2026rtnelf,
   title     = {RT-NeLF: A Framework for Real-Time Light Field Video Streaming using Codec-Friendly Neural Representations},
   author    = {Yang, Seojun and Jung, Hyunmin},
   booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
   year      = {2026}
-}</pre>
-  </section>
+}</code></pre>
+  </div>
+</section>
 
-  <footer>
-    <!-- TODO: add acknowledgement / page template credit if needed -->
-    &copy; 2026 Seojun Yang, Hyunmin Jung
-  </footer>
-</main>
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered is-size-7">
+          <p>This website is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template, licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
